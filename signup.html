@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OTABO | Access Your Account</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --otabo-red: #D90429;
+            --otabo-blue: #004AAD;
+            --otabo-black: #121212;
+            --otabo-grey: #f4f4f4;
+        }
+
+        body {
+            background-color: var(--otabo-grey);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 400px;
+            padding: 20px;
+        }
+
+        .auth-screen { display: none; }
+        .auth-screen.active { display: block; animation: fadeIn 0.5s; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .auth-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: none;
+        }
+
+        .card-header-red {
+            background-color: var(--otabo-red);
+            height: 50px;
+            display: flex;
+            align-items: center;
+            padding-left: 15px;
+        }
+
+        .card-body { padding: 30px 25px; }
+
+        .form-label { font-weight: 600; font-size: 0.9rem; color: var(--otabo-black); }
+        .form-control {
+            border: 1px solid #ddd;
+            padding: 12px;
+            border-radius: 8px;
+        }
+        .form-control:focus {
+            border-color: var(--otabo-blue);
+            box-shadow: 0 0 0 0.2rem rgba(0, 74, 173, 0.1);
+        }
+
+        .btn-otabo-red {
+            background-color: var(--otabo-red);
+            color: white;
+            font-weight: bold;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+            transition: 0.3s;
+        }
+        .btn-otabo-red:hover { background-color: #b80322; color: white; }
+
+        .btn-otabo-black {
+            background-color: var(--otabo-black);
+            color: white;
+            font-weight: bold;
+            padding: 12px;
+            border-radius: 8px;
+            border: none;
+        }
+
+        .slogan-text {
+            font-style: italic;
+            color: #666;
+            font-size: 0.85rem;
+            margin-top: 15px;
+            display: block;
+        }
+
+        .link-text { color: var(--otabo-blue); text-decoration: none; font-size: 0.9rem; }
+        .alert {
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            font-size: 0.875rem;
+        }
+        .alert-danger { background-color: #ffe3e3; color: #c00000; }
+        .alert-success { background-color: #e6f4ea; color: #137333; }
+    </style>
+</head>
+<body>
+
+<div class="auth-container">
+    
+    <div class="logo-box text-center mb-4">
+        <img src="1000242744.jpg" alt="OTABO Logo" class="img-fluid" style="max-width: 250px;">
+    </div>
+
+    <div id="login-screen" class="auth-screen active">
+        <div class="auth-card">
+            <div class="card-header-red">
+                <span style="color:white; font-weight: bold;">OTABO ACCESS</span>
+            </div>
+            <div class="card-body text-center">
+                <h4 class="fw-bold mb-4">Login</h4>
+                <div id="login-message"></div>
+                <div class="text-start mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="login-email" class="form-control" placeholder="example@mail.com" required>
+                </div>
+                <div class="text-start mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="login-password" class="form-control" placeholder="••••••••" required>
+                </div>
+                <button class="btn btn-otabo-red w-100" id="login-btn" onclick="loginUser()">Log In</button>
+                
+                <div class="mt-3">
+                    <a href="#" class="link-text small" onclick="showScreen('forgot-password-screen')">Forgot Password?</a>
+                    <hr>
+                    <p class="small">Don't have an account? <a href="#" class="link-text fw-bold" onclick="showScreen('signup-screen')">Sign Up</a></p>
+                    <span class="slogan-text">...we run errands</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="signup-screen" class="auth-screen">
+        <div class="auth-card">
+            <div class="card-header-red">
+                <span style="color:white; font-weight: bold;">OTABO JOIN</span>
+            </div>
+            <div class="card-body">
+                <h4 class="fw-bold mb-4 text-center">Sign Up</h4>
+                <div id="signup-message"></div>
+                <div class="mb-3">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="signup-name" class="form-control" placeholder="John Doe">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" id="signup-email" class="form-control" placeholder="example@mail.com" required>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="signup-password" class="form-control" placeholder="Create Password" required>
+                </div>
+                <button class="btn btn-otabo-red w-100" id="signup-btn" onclick="signUpUser()">Sign Up</button>
+                
+                <div class="text-center mt-3">
+                    <p class="small">Already have an account? <a href="#" class="link-text fw-bold" onclick="showScreen('login-screen')">Log In</a></p>
+                    <span class="slogan-text">...we run errands</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="forgot-password-screen" class="auth-screen">
+        <div class="auth-card">
+            <div class="card-header-red">
+                <span style="color:white; font-weight: bold;">RESET PASSWORD</span>
+            </div>
+            <div class="card-body text-center">
+                <h5 class="fw-bold mb-3">Forgot your password?</h5>
+                <p class="text-muted small px-2">Enter your email and we’ll send you a link to reset your password.</p>
+                <div id="forgot-message"></div>
+                <div class="text-start mb-3">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="forgot-email" class="form-control" placeholder="you@example.com" required>
+                </div>
+                <button class="btn btn-otabo-red w-100" onclick="resetPassword()">Send Reset Link</button>
+                <div class="mt-3">
+                    <a href="#" class="link-text small" onclick="showScreen('login-screen')">← Back to Login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="success-screen" class="auth-screen">
+        <div class="auth-card">
+            <div class="card-header-red">
+                <span style="color:white; font-weight: bold;">OTABO SUCCESS</span>
+            </div>
+            <div class="card-body text-center">
+                <div class="mb-4">
+                    <div class="bg-success rounded-circle d-inline-flex align-items-center justify-content-center" style="width: 70px; height: 70px;">
+                        <span style="color: white; font-size: 30px;">✓</span>
+                    </div>
+                </div>
+                <h4 class="fw-bold">Account Created!</h4>
+                <p class="text-muted small px-3">Welcome to the OTABO family. We are ready to run your errands.</p>
+                <div class="d-grid gap-2 mt-4">
+                    <button class="btn btn-otabo-black" onclick="goToHome()">Go to Home Page</button>
+                    <button class="btn btn-outline-danger border-2 fw-bold" onclick="showScreen('login-screen')">Log In</button>
+                </div>
+                <span class="slogan-text mt-4">...we run errands</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+    // ✅ FIX 1: Use a unique variable name (supabaseClient) to avoid naming conflicts with the library
+    const supabaseUrl = 'https://cabpnguhzuwnxjytjnmc.supabase.co';
+    const supabaseAnonKey = 'sb_publishable_six9DxmrFLD28xggiLzBRg_Mp0DDiA8';
+    const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseAnonKey);
+
+    function showScreen(screenId) {
+        document.querySelectorAll('.auth-screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+    }
+
+    function showMessage(elementId, message, isError = true) {
+        const el = document.getElementById(elementId);
+        el.innerHTML = `<div class="alert ${isError ? 'alert-danger' : 'alert-success'}">${message}</div>`;
+        // Removed auto-hide for debugging purposes
+    }
+
+    // LOGIN FUNCTION
+    async function loginUser() {
+        const email = document.getElementById('login-email').value;
+        const password = document.getElementById('login-password').value;
+        const btn = document.getElementById('login-btn');
+
+        if (!email || !password) return showMessage('login-message', 'Please fill in all fields.');
+        
+        btn.disabled = true;
+        btn.innerText = "Checking...";
+
+        // ✅ FIX 2: Use supabaseClient
+        const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+
+        if (error) {
+            console.error("Login Failed:", error.message);
+            showMessage('login-message', error.message);
+            btn.disabled = false;
+            btn.innerText = "Log In";
+        } else {
+            console.log("Login Successful! Redirecting...");
+            // ✅ FIX 3: Redirecting to index.html
+            window.location.href = "index.html";
+        }
+    }
+
+    // SIGN UP FUNCTION
+    async function signUpUser() {
+        const name = document.getElementById('signup-name').value;
+        const email = document.getElementById('signup-email').value;
+        const password = document.getElementById('signup-password').value;
+        const btn = document.getElementById('signup-btn');
+
+        if (!name || !email || !password) return showMessage('signup-message', 'All fields are required.');
+        if (password.length < 6) return showMessage('signup-message', 'Password must be at least 6 characters.');
+
+        btn.disabled = true;
+        btn.innerText = "Creating...";
+
+        const { data, error } = await supabaseClient.auth.signUp({
+            email,
+            password,
+            options: { data: { full_name: name } }
+        });
+
+        if (error) {
+            showMessage('signup-message', error.message);
+            btn.disabled = false;
+            btn.innerText = "Sign Up";
+        } else {
+            console.log("Signup Successful!");
+            showScreen('success-screen');
+        }
+    }
+
+    // RESET PASSWORD
+    async function resetPassword() {
+        const email = document.getElementById('forgot-email').value;
+        if (!email) return showMessage('forgot-message', 'Please enter your email.', true);
+        
+        const { error } = await supabaseClient.auth.resetPasswordForEmail(email);
+
+        if (error) {
+            showMessage('forgot-message', error.message, true);
+        } else {
+            showMessage('forgot-message', 'Reset link sent! Check your email.', false);
+            setTimeout(() => showScreen('login-screen'), 4000);
+        }
+    }
+
+    function goToHome() {
+        window.location.href = "index.html";
+    }
+</script>
+
+</body>
+</html>

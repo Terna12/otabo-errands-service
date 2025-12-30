@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OTABO Errand Service</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --otabo-blue: #0b0c0e;
+      --otabo-red: #D90429;
+      --otabo-black: #121212;
+      --otabo-white: #ffffff;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #cc6262;
+      color: var(--otabo-black);
+      padding-bottom: 70px;
+    }
+
+    .bg-blue { background-color: var(--otabo-blue) !important; }
+    .btn-primary { background-color: var(--otabo-blue); border: none; }
+    .btn-primary:hover { background-color: #003680; }
+    .btn-danger { background-color: var(--otabo-red); border: none; }
+
+    .app-screen { display: none; padding: 20px; }
+    .app-screen.active { display: block; }
+
+    .service-card {
+      border: 2px solid #dbd5d5;
+      border-radius: 15px;
+      background: rgb(252, 248, 248);
+      text-align: center;
+      padding: 20px;
+      transition: 0.3s;
+      cursor: pointer;
+    }
+    .service-card:hover {
+      border-color: var(--otabo-red);
+      transform: translateY(-5px);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      width: 100%;
+      background: var(--otabo-black);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 0;
+      z-index: 1000;
+    }
+    .bottom-nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .profile-header {
+      text-align: center;
+      padding: 20px 0;
+    }
+    .profile-img {
+      width: 80px;
+      height: 80px;
+      background-color: var(--otabo-blue);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      margin: 0 auto 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="navbar navbar-dark bg-blue sticky-top">
+    <div class="container-fluid">
+      <span class="navbar-brand mb-0 h1 fw-bold">OTABO ERRANDS SERVICES</span>
+      <div>
+        <span class="text-white small me-2">Hello, Lord Terna 👋</span>
+        <a href="#" onclick="navigateTo('profile')" class="btn btn-sm btn-outline-light fw-bold">Profile</a>
+      </div>
+    </div>
+  </nav>
+
+  <section id="home" class="app-screen active">
+    <h5 class="fw-bold mb-3">What do you need help with?</h5>
+    <div class="row g-3">
+      <div class="col-6">
+        <div class="service-card" onclick="navigateTo('errand-details')">
+          <h1 class="mb-0">🧹</h1>
+          <p class="fw-bold mt-2 mb-0">Cleaning</p>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="service-card" onclick="navigateTo('errand-details')">
+          <h1 class="mb-0">👕</h1>
+          <p class="fw-bold mt-2 mb-0">Laundry</p>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="service-card" onclick="navigateTo('errand-details')">
+          <h1 class="mb-0">🛒</h1>
+          <p class="fw-bold mt-2 mb-0">Shopping</p>
+        </div>
+      </div>
+      <div class="col-6">
+        <div class="service-card" onclick="navigateTo('errand-details')">
+          <h1 class="mb-0">📦</h1>
+          <p class="fw-bold mt-2 mb-0">Delivery</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ERRAND REQUEST FORM -->
+  <section id="errand-details" class="app-screen">
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="#" onclick="navigateTo('home')">Home</a></li>
+        <li class="breadcrumb-item active">Request Form</li>
+      </ol>
+    </nav>
+    <h5 class="fw-bold">Errand Details</h5>
+    <form id="errandForm">
+      <div class="mb-3">
+        <label class="form-label small fw-bold">Your Name</label>
+        <input id="name" name="name" type="text" class="form-control" placeholder="Enter your full name" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label small fw-bold">Describe what you need</label>
+        <textarea id="description" name="description" class="form-control" rows="3" placeholder="E.g. I need someone to buy 5kg of rice..." required></textarea>
+      </div>
+      <div class="mb-3">
+        <label class="form-label small fw-bold">Location</label>
+        <input id="location" name="location" type="text" class="form-control" placeholder="Pickup or Service Address" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label small fw-bold">Preferred Time</label>
+        <input id="preferred_time" name="preferred_time" type="datetime-local" class="form-control" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label small fw-bold">Phone Number</label>
+        <input id="phone" name="phone" type="tel" class="form-control" placeholder="+234 801 234 5678" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label small fw-bold">Email Address</label>
+        <input id="email" name="email" type="email" class="form-control" placeholder="you@example.com" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100 py-3 fw-bold">Submit Order</button>
+    </form>
+  </section>
+
+  <!-- CONFIRMATION PAGE -->
+  <section id="confirmation" class="app-screen text-center">
+    <div class="mt-5">
+      <h1>✅</h1>
+      <h4 class="fw-bold mt-3">Your order is in process!</h4>
+      <p class="text-muted">We will reach out to you soon to confirm your request.</p>
+      <button class="btn btn-primary mt-3" onclick="navigateTo('home')">Return to Home</button>
+    </div>
+  </section>
+
+  <!-- PROFILE SECTION -->
+  <section id="profile" class="app-screen text-center">
+    <div class="profile-header">
+      <div class="profile-img">👤</div>
+      <h4 class="fw-bold mb-0">Lord Terna</h4>
+      <p class="text-muted small">lordterna@example.com</p>
+    </div>
+    <div class="card shadow-sm mx-auto p-4" style="max-width: 400px;">
+      <h5 class="fw-bold mb-3">Account Settings</h5>
+      <button class="btn btn-danger w-100 py-3 fw-bold" onclick="logoutUser()">🚪 Log Out</button>
+      <p class="text-muted small mt-3">You will be redirected to the signup page.</p>
+    </div>
+  </section>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <a href="#" onclick="navigateTo('home')"><div>🏠</div><span>Home</span></a>
+    <a href="#" onclick="navigateTo('errand-details')"><div>📝</div><span>Request</span></a>
+    <a href="#" onclick="navigateTo('confirmation')"><div>📦</div><span>Orders</span></a>
+    <a href="#" onclick="navigateTo('profile')"><div>👤</div><span>Profile</span></a>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // ✅ Supabase initialization
+    const { createClient } = supabase;
+    const client = createClient('https://cabpnguhzuwnxjytjnmc.supabase.co', 'sb_publishable_six9DxmrFLD28xggiLzBRg_Mp0DDiA8');
+
+    // Navigation
+    function navigateTo(screenId) {
+      document.querySelectorAll('.app-screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(screenId).classList.add('active');
+      window.scrollTo(0, 0);
+    }
+
+    // Logout
+    function logoutUser() {
+      if (confirm("Are you sure you want to log out?")) {
+        window.location.href = 'signup.html';
+      }
+    }
+
+    // Submit form to BOTH Supabase and Formspree
+    document.getElementById('errandForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value;
+      const description = document.getElementById('description').value;
+      const location = document.getElementById('location').value;
+      const preferred_time = document.getElementById('preferred_time').value;
+      const phone = document.getElementById('phone').value;
+      const email = document.getElementById('email').value;
+
+      const formData = {
+        name,
+        description,
+        location,
+        preferred_time,
+        phone,
+        email
+      };
+
+      // 1. Submit to Supabase (critical path)
+      try {
+        const { data, error } = await client
+          .from('orders')
+          .insert([formData]);
+
+        if (error) {
+          alert('❌ Error saving order: ' + error.message);
+          console.error('Supabase error:', error);
+          return;
+        }
+        console.log('✅ Order saved to Supabase:', data);
+      } catch (err) {
+        alert('⚠️ Database error. Please try again.');
+        console.error('Supabase exception:', err);
+        return;
+      }
+
+      // 2. Submit to Formspree (non-blocking backup)
+      try {
+        const response = await fetch('https://formspree.io/f/mzdbjypa', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify(formData)
+        });
+
+        if (response.ok) {
+          console.log('✅ Formspree notification sent');
+        } else {
+          console.warn('<Formspree> Non-OK response:', await response.text());
+        }
+      } catch (err) {
+        console.error('<Formspree> Failed to send:', err);
+        // Do not alert user — not critical
+      }
+
+      // 3. Show confirmation
+      document.getElementById('errandForm').reset();
+      navigateTo('confirmation');
+    });
+  </script>
+</body>
+</html>
